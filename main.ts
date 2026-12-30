@@ -1,1 +1,1 @@
-const fs=require('fs'),e=process.env,i=e.MAKEFUN_INPUT_DIR||'/input',o=e.MAKEFUN_OUTPUT_DIR||'/output',f=fs.readdirSync(i)[0],b=fs.readFileSync(i+'/'+f);for(let j=0;j<b.length;j++){let c=b[j]|32;if(c>96&&c<123)b[j]^=32}fs.mkdirSync(o,{recursive:true});fs.writeFileSync(o+'/'+f.replace(/\.in$/,'.out'),b)
+f=require('fs');n=f.readdirSync('/input')[0];f.writeFileSync('/output/'+n.slice(0,-2)+'out',f.readFileSync('/input/'+n).map(c=>c^32*((c|32)-97>>>0<26)))
